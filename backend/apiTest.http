@@ -1,0 +1,339 @@
+### Create HR Department
+POST http://localhost:8080/api/departments
+Content-Type: application/json
+
+{
+  "departmentName": "HR"
+}
+
+### Create HR Executive
+POST http://localhost:8080/api/designations
+Content-Type: application/json
+
+{
+  "designationName": "HR Executive",
+  "department": "69afc3e717345691267dcba7"
+}
+
+### Create HR Manager
+POST http://localhost:8080/api/designations
+Content-Type: application/json
+
+{
+  "designationName": "HR Manager",
+  "department": "69afc3e717345691267dcba7"
+}
+
+### Create HR Head
+POST http://localhost:8080/api/designations
+Content-Type: application/json
+
+{
+  "designationName": "HR Head",
+  "department": "69afc3e717345691267dcba7"
+}
+###------------------------------x-----------------------x-------------------------x------------------
+
+
+### Create Finance Department
+POST http://localhost:8080/api/departments
+Content-Type: application/json
+
+{
+  "departmentName": "Finance"
+}
+
+### Create Finance Designations
+POST http://localhost:8080/api/designations
+Content-Type: application/json
+
+[
+ {
+  "designationName": "Accountant",
+  "department": "69afc4b817345691267dcbb0"
+ },
+ {
+  "designationName": "Senior Accountant",
+  "department": "69afc4b817345691267dcbb0"
+ },
+ {
+  "designationName": "Finance Manager",
+  "department": "69afc4b817345691267dcbb0"
+ }
+]
+
+###-----------------x----------------------------x--------------
+
+
+### Create Operations Department
+POST http://localhost:8080/api/departments
+Content-Type: application/json
+
+{
+  "departmentName": "Operations"
+}
+
+### Create Operations Designations (Bulk Insert)
+POST http://localhost:8080/api/designations
+Content-Type: application/json
+
+[
+ {
+  "designationName": "Operations Executive",
+  "department": "69afc5e7f17547a328a0e451"
+ },
+ {
+  "designationName": "Operations Manager",
+  "department": "69afc5e7f17547a328a0e451"
+ },
+ {
+  "designationName": "Operations Head",
+  "department": "69afc5e7f17547a328a0e451"
+ }
+]
+
+###-----------------x----------------------------x--------------
+
+### Create Sales Department
+POST http://localhost:8080/api/departments
+Content-Type: application/json
+
+{
+  "departmentName": "Sales"
+}
+
+### Create Sales Designations
+POST http://localhost:8080/api/designations
+Content-Type: application/json
+
+[
+ {
+  "designationName": "Sales Executive",
+  "department": "69afc667f17547a328a0e458"
+ },
+ {
+  "designationName": "Senior Sales Executive",
+  "department": "69afc667f17547a328a0e458"
+ },
+ {
+  "designationName": "Sales Manager",
+  "department": "69afc667f17547a328a0e458"
+ }
+]
+
+###-----------------x----------------------------x--------------
+
+### Create Compliance Department
+POST http://localhost:8080/api/departments
+Content-Type: application/json
+
+{
+  "departmentName": "Compliance"
+}
+
+### Create Compliance Designations
+POST http://localhost:8080/api/designations
+Content-Type: application/json
+
+[
+ {
+  "designationName": "Compliance Officer",
+  "department": "69afc6bbf17547a328a0e45f"
+ },
+ {
+  "designationName": "Senior Compliance Officer",
+  "department": "69afc6bbf17547a328a0e45f"
+ },
+ {
+  "designationName": "Compliance Manager",
+  "department": "69afc6bbf17547a328a0e45f"
+ }
+]
+
+###------------------------------------------------------------------------------------------------------------------
+
+### Create First HR
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+  "employeeId": 1000,
+  "name": "Admin HR",
+  "email": "hr@company.com",
+  "password": "123456",
+  "department": "69afc3e717345691267dcba7",
+  "designation": "69afc43b17345691267dcbab",
+  "role": "HR"
+}
+
+
+### 2️⃣ Login as HR
+POST http://localhost:8080/api/users/login
+Content-Type: application/json
+
+{
+  "email": "hr@company.com",
+  "password": "123456",
+  "role": "HR"
+}
+
+### Logout HR
+POST http://localhost:8080/api/users/logout
+
+
+### 2️⃣ Create Employee (Protected, HR only)
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+  "name": "John Employee",
+  "email": "john.employee@company.com",
+  "password": "Temp1234",
+  "department": "69afbf04b211b2c55ea22289",
+  "designation": "69afc12817345691267dcb9d",
+  "role": "Employee"
+}
+
+###
+
+### 3️⃣ Create HOD (Protected, HR only)
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+  "name": "Alice HOD",
+  "email": "alice.hod@company.com",
+  "password": "Temp1234",
+  "department": "69afc4b817345691267dcbb0",
+  "designation": "69afc580f17547a328a0e44c",
+  "role": "HOD"
+}
+
+###         
+
+### 4️⃣ Create Compliance Officer (Protected, HR only)
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+  "name": "Bob Compliance",
+  "email": "bob.compliance@company.com",
+  "password": "Temp1234",
+  "department": "69afc5e7f17547a328a0e451",
+  "designation": "69afc636f17547a328a0e453",
+  "role": "Compliance Officer"
+}
+
+###
+
+### 5️⃣ Get all Users (Protected, HR+HOD+Compilance officer only)
+GET http://localhost:8080/api/users
+
+
+### 1️⃣ Login John Employee (Employee)
+POST http://localhost:8080/api/users/login
+Content-Type: application/json
+
+{
+  "email": "john.employee@company.com",
+  "password": "Temp1234",
+  "role":"Employee"
+}
+
+###
+
+### 2️⃣ Login Alice HOD (HOD)
+POST http://localhost:8080/api/users/login
+Content-Type: application/json
+
+{
+  "email": "alice.hod@company.com",
+  "password": "Temp1234"
+}
+
+###
+
+### 3️⃣ Login Bob Compliance (Compliance Officer)
+POST http://localhost:8080/api/users/login
+Content-Type: application/json
+
+{
+  "email": "bob.compliance@company.com",
+  "password": "Temp1234"
+}
+
+### Logout
+POST http://localhost:8080/api/users/logout
+
+### 2. Submit Gift Declaration (Employee)
+POST http://localhost:8080/api/gifts
+Content-Type: application/json
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YWZmN2NmNGVmNjgwNDMyYmU0MzE1OSIsInJvbGUiOiJFbXBsb3llZSIsImVtcGxveWVlSWQiOjEwMDIsImlhdCI6MTc3MzIwOTA4NywiZXhwIjoxNzczMjk1NDg3fQ.s9dRYQgjZ9eYmZ24UD25fVB0Rtf6l8VSnKr2zQwtU3M
+
+{
+  "giftName": "Mobile",
+  "giftValue": 100000,
+  "occasion": "Festival",
+  "description": "Gift from vendor",
+  "date": "2026-03-11"
+}
+
+
+###
+
+###  Get all Gifts  (Employee view his gifts only)
+GET http://localhost:8080/api/gifts/my-gifts
+
+### HR View Pending Declarations  (Hr only)
+GET http://localhost:8080/api/gifts/hr/pending
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YWZlZjFmZTU5Nzg4NWU2ZTNmM2E4YyIsInJvbGUiOiJIUiIsImVtcGxveWVlSWQiOjEwMDAsImlhdCI6MTc3MzIxMDMwOCwiZXhwIjoxNzczMjk2NzA4fQ.NCYlempvDETp0yP8vZ5VooyC5YJ7rzF_BYYXFLmVmKg
+
+
+###  HR Approve / Reject  (HR Only)
+PUT http://localhost:8080/api/gifts/hr-approval/69b3a8a90588513a0e56b5fb
+Content-Type: application/json
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YWZlZjFmZTU5Nzg4NWU2ZTNmM2E4YyIsInJvbGUiOiJIUiIsImVtcGxveWVlSWQiOjEwMDAsImlhdCI6MTc3MzIxMDMwOCwiZXhwIjoxNzczMjk2NzA4fQ.NCYlempvDETp0yP8vZ5VooyC5YJ7rzF_BYYXFLmVmKg
+
+{
+  "decision": "Approved"
+}
+
+
+###  HOD View Pending Declarations  (HOD only)
+GET http://localhost:8080/api/gifts/hod/pending 
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YWZmODllNGVmNjgwNDMyYmU0MzE1ZCIsInJvbGUiOiJIT0QiLCJlbXBsb3llZUlkIjoxMDAzLCJpYXQiOjE3NzMyMTE3MzQsImV4cCI6MTc3MzI5ODEzNH0.lB93iVxnrOhSuDvHvjPuWUEpjT6nbt9ZXBWmgxj2DuE
+
+###  HOD Approve / Reject  (HOD Only)
+PUT http://localhost:8080/api/gifts/hod-approval/69b106a3f0da97b68c95c4fc
+Content-Type: application/json
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YWZmODllNGVmNjgwNDMyYmU0MzE1ZCIsInJvbGUiOiJIT0QiLCJlbXBsb3llZUlkIjoxMDAzLCJpYXQiOjE3NzMyMTE3MzQsImV4cCI6MTc3MzI5ODEzNH0.lB93iVxnrOhSuDvHvjPuWUEpjT6nbt9ZXBWmgxj2DuE
+
+{
+  "decision": "Approved"
+}
+
+
+### Compliance Officer View Pending Declarations (Compliance Officer only)
+GET http://localhost:8080/api/gifts/compliance/pending
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YWZmOThhMzZlM2M0OTQ1ZWM4MjZjZCIsInJvbGUiOiJDb21wbGlhbmNlIE9mZmljZXIiLCJlbXBsb3llZUlkIjoxMDA0LCJpYXQiOjE3NzMyMTQ4NDQsImV4cCI6MTc3MzMwMTI0NH0.MmmnBO7rAnBLBH-PHWwfZqKAnyorj05ka0mTPHOZwpU
+
+
+### Compliance Officer Approve / Reject  (Compliance Officer Only)
+PUT http://localhost:8080/api/gifts/compliance-approval/69b106a3f0da97b68c95c4fc
+Content-Type: application/json
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YWZmOThhMzZlM2M0OTQ1ZWM4MjZjZCIsInJvbGUiOiJDb21wbGlhbmNlIE9mZmljZXIiLCJlbXBsb3llZUlkIjoxMDA0LCJpYXQiOjE3NzMyMTQ4NDQsImV4cCI6MTc3MzMwMTI0NH0.MmmnBO7rAnBLBH-PHWwfZqKAnyorj05ka0mTPHOZwpU
+
+{
+  "decision": "Approved"
+}
+
+### Get All Gift Declarations
+GET http://localhost:8080/api/gifts
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YWZmOThhMzZlM2M0OTQ1ZWM4MjZjZCIsInJvbGUiOiJDb21wbGlhbmNlIE9mZmljZXIiLCJlbXBsb3llZUlkIjoxMDA0LCJpYXQiOjE3NzMyMTk1NjIsImV4cCI6MTc3MzMwNTk2Mn0.PuIMK8PbKXHq0buWc-ufptORoOn3nSUkzI0NL0plcXM
+
+
+
+### Test /me endpoint with the latest token
+GET http://localhost:8080/api/users/me
+Content-Type: application/json
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YWZmN2NmNGVmNjgwNDMyYmU0MzE1OSIsInJvbGUiOiJFbXBsb3llZSIsImVtcGxveWVlSWQiOjEwMDIsImlhdCI6MTc3MzMxNDU5MCwiZXhwIjoxNzczNDAwOTkwfQ.KNz5GemDugevqL0umRHpKAp8aIkyRQkh3s5t14d-fP0
