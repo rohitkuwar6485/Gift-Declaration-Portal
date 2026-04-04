@@ -3,6 +3,7 @@ import { AuthContext } from "../../context/AuthContext";
 import { getCurrentUser, loginUser } from "../../services/authService";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import Loader from "../../components/Loader";
 
 const roles = ["HR", "HOD", "Compliance Officer", "Employee"];
 
@@ -78,6 +79,7 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-100 via-slate-50 to-white">
+      {loading && <Loader />}
       <div className="relative w-full max-w-md px-4">
         {/* Decorative background element */}
         <div className="absolute -top-12 -left-12 w-64 h-64 bg-indigo-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
