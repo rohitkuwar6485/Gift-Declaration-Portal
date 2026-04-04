@@ -149,10 +149,10 @@ const DeclarationForm = () => {
                     className="w-full px-5 py-4 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-indigo-600 focus:bg-white outline-none transition-all font-semibold text-slate-900 appearance-none cursor-pointer"
                   >
                     <option value="">Select Category</option>
-                    <option value="Diwali / Festival">Birthday</option>
-                    <option value="Wedding / Marriage">Wedding</option>
-                    <option value="Birthday">Festival</option>
-                    <option value="Corporate Event">Anniversary</option>
+                    <option value="Birthday">Birthday</option>
+                    <option value="Wedding">Wedding</option>
+                    <option value="Festival">Festival</option>
+                    <option value="Anniversary">Anniversary</option>
                     <option value="Corporate Event">Corporate Event</option>
                     <option value="Other">Other</option>
                   </select>
