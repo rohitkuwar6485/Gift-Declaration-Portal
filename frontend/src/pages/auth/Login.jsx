@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { AuthContext } from "../../context/AuthContext";
 import { getCurrentUser, loginUser } from "../../services/authService";
 import { useNavigate } from "react-router-dom";
@@ -25,10 +25,9 @@ const Login = () => {
     setLoading(true);
     try {
       const data = await loginUser({ role, email, password });
-      setAuth({ user: data.user });
       const fullUser = await getCurrentUser();
       setAuth({ user: fullUser.user });
-      
+
       toast.success("Welcome back!");
 
       if (["HR", "HOD", "Compliance Officer"].includes(data.user.role)) {
@@ -43,6 +42,28 @@ const Login = () => {
       setLoading(false);
     }
   };
+
+
+  useEffect(() => {
+    const checkUser = async () => {
+      try {
+        const data = await getCurrentUser();
+
+        if (data?.user) {
+          // already logged in → redirect
+          if (["HR", "HOD", "Compliance Officer"].includes(data.user.role)) {
+            navigate("/admin");
+          } else {
+            navigate("/Empdashboard");
+          }
+        }
+      } catch (err) {
+        // 401 ignore (user not logged in)
+      }
+    };
+
+    checkUser();
+  }, []);
 
   // Shared Tailwind class for inputs to keep UI consistent
   const inputStyle = `
@@ -60,7 +81,7 @@ const Login = () => {
       <div className="relative w-full max-w-md px-4">
         {/* Decorative background element */}
         <div className="absolute -top-12 -left-12 w-64 h-64 bg-indigo-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-        
+
         <div className="relative bg-white/80 backdrop-blur-xl shadow-2xl shadow-indigo-100 rounded-2xl p-10 border border-white">
           <div className="mb-10 text-center">
             <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -134,7 +155,7 @@ const Login = () => {
               ) : "Sign In"}
             </button>
           </form>
-          
+
           <p className="mt-8 text-center text-xs text-slate-400 uppercase tracking-widest font-semibold">
             Secure Internal Access
           </p>
