@@ -67,6 +67,7 @@ const ViewAllGift = () => {
                   <tr>
                     <th className="py-5 px-6 text-[10px] font-black uppercase tracking-widest">Gift ID</th>
                     <th className="py-5 px-6 text-[10px] font-black uppercase tracking-widest">Employee</th>
+                    <th className="py-5 px-6 text-[10px] font-black uppercase tracking-widest">Date</th>
                     <th className="py-5 px-6 text-[10px] font-black uppercase tracking-widest">Gift Detail</th>
                     <th className="py-5 px-6 text-[10px] font-black uppercase tracking-widest">Value</th>
                     <th className="py-5 px-6 text-[10px] font-black uppercase tracking-widest">Status</th>
@@ -85,6 +86,11 @@ const ViewAllGift = () => {
                       <td className="py-5 px-6">
                         <span className="text-sm font-black text-slate-800 uppercase tracking-tight">
                           {gift.employee?.name || "N/A"}
+                        </span>
+                      </td>
+                      <td className="py-5 px-6">
+                        <span className="text-xs font-bold text-slate-500 uppercase">
+                          {gift.createdAt ? new Date(gift.createdAt).toLocaleDateString('en-GB') : "N/A"}
                         </span>
                       </td>
                       <td className="py-5 px-6">
@@ -171,11 +177,11 @@ const ViewAllGift = () => {
                       {previewGift.employee?.name || "Unknown Employee"}
                     </h4>
                     <p className="text-xs font-bold text-indigo-500 mt-2 bg-indigo-50 inline-block px-2 py-0.5 rounded">
-                      SYSTEM RECORD #{previewGift.declarationId || "N/A"}
+                      Gift Declaration Id: #{previewGift.declarationId || "N/A"}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Process Status</p>
+                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Gift Status</p>
                     <span className={`text-[11px] font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 inline-block ${previewGift.status === "Approved"
                         ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                         : previewGift.status === "Pending"
@@ -191,16 +197,17 @@ const ViewAllGift = () => {
                 <div className="bg-slate-50 p-7 rounded-[2rem] border border-slate-100 shadow-inner">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Occasion / Gift</p>
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Gift</p>
                       <p className="text-lg font-black text-slate-800 uppercase tracking-tight leading-tight">
                         {previewGift.giftName || "No Gift Name"}
                       </p>
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Occasion</p>
                       <p className="text-sm font-bold text-slate-500 uppercase mt-1">
                         {previewGift.occasion || "No Occasion Specified"}
                       </p>
                     </div>
                     <div className="md:text-right">
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Reported Value</p>
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Gift Value</p>
                       <p className="text-3xl font-black text-indigo-600 tracking-tighter">
                         ₹{previewGift.giftValue?.toLocaleString() || "0"}
                       </p>
