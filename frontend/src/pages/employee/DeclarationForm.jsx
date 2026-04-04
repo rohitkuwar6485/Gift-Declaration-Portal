@@ -117,9 +117,9 @@ const DeclarationForm = () => {
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
-              {/* Asset Name */}
+              {/* Gift Name */}
               <div className="space-y-2">
-                <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Asset Name</label>
+                <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Gift Name</label>
                 <input
                   type="text" name="giftName" value={form.giftName} onChange={handleChange} required
                   placeholder="e.g. Traditional Watch"
@@ -127,9 +127,9 @@ const DeclarationForm = () => {
                 />
               </div>
 
-              {/* Market Value */}
+              {/* Value */}
               <div className="space-y-2">
-                <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Market Value (INR)</label>
+                <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Value (INR)</label>
                 <div className="relative">
                   <span className="absolute left-5 top-1/2 -translate-y-1/2 font-bold text-slate-900">₹</span>
                   <input
