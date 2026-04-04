@@ -4,7 +4,6 @@ import { AuthContext } from "../../context/AuthContext";
 import { getMyGiftDeclarations } from "../../services/authService";
 import { toast } from "react-toastify";
 import { AiOutlineEye, AiOutlineArrowLeft } from "react-icons/ai";
-import Loader from "../../components/Loader";
 
 
 const MyDashboard = () => {
@@ -12,7 +11,6 @@ const MyDashboard = () => {
   const { auth } = useContext(AuthContext);
   const navigate = useNavigate();
   const [gifts, setGifts] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [previewGift, setPreviewGift] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const giftsPerPage = 5;
@@ -35,8 +33,6 @@ const MyDashboard = () => {
         setGifts(data);
       } catch (error) {
         toast.error("Failed to load your gift declarations");
-      } finally {
-        setLoading(false);
       }
     };
     fetchGifts();
@@ -47,9 +43,6 @@ const MyDashboard = () => {
   const currentGifts = gifts.slice(indexOfFirstGift, indexOfLastGift);
   const totalPages = Math.ceil(gifts.length / giftsPerPage);
 
-  if (loading) {
-    return <Loader />;
-  }
 
   return (
     <div className="min-h-screen bg-slate-100 py-12 px-4 sm:px-8 font-sans">
