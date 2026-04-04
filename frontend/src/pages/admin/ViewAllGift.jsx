@@ -12,7 +12,7 @@ const ViewAllGift = () => {
   const fetchGifts = async () => {
     try {
       const res = await getAllGifts();
-      // FIX 1: Axios response handle karne ke liye (res.data || res)
+      // Handle array or object structure
       const data = res.data ? res.data : res;
       setGifts(data || []);
     } catch (err) {
@@ -24,7 +24,7 @@ const ViewAllGift = () => {
     fetchGifts();
   }, []);
 
-  // FIX 2: Filter ko hata diya taaki Pending gifts bhi "allGifts" mein rahein
+  // UPDATE: Filter hata diya hai taaki Pending gifts bhi dikhen
   const allGifts = gifts; 
 
   const indexOfLastGift = currentPage * giftsPerPage;
@@ -41,7 +41,7 @@ const ViewAllGift = () => {
           <div>
             <h1 className="text-3xl font-black text-slate-900 tracking-tight uppercase">Gift History</h1>
             <p className="text-slate-500 font-medium mt-1 uppercase text-[10px] tracking-widest">
-              Reviewing {allGifts.length} processed declarations
+              Reviewing {allGifts.length} total declarations
             </p>
           </div>
 
@@ -58,7 +58,7 @@ const ViewAllGift = () => {
           {allGifts.length === 0 ? (
             <div className="p-20 text-center">
               <AiOutlineSearch size={40} className="mx-auto text-slate-200 mb-4" />
-              <p className="text-slate-500 font-black uppercase tracking-widest text-xs">No declarations found.</p>
+              <p className="text-slate-500 font-black uppercase tracking-widest text-xs">No records found.</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -102,7 +102,7 @@ const ViewAllGift = () => {
                           gift.status === "Approved" 
                             ? "bg-emerald-50 text-emerald-600 border-emerald-100" 
                             : gift.status === "Pending"
-                            ? "bg-amber-50 text-amber-600 border-amber-100" // Added Pending Color
+                            ? "bg-amber-50 text-amber-600 border-amber-100"
                             : "bg-rose-50 text-rose-600 border-rose-100"
                         }`}>
                           {gift.status}
@@ -133,23 +133,23 @@ const ViewAllGift = () => {
             <button
               onClick={() => setCurrentPage(prev => prev - 1)}
               disabled={currentPage === 1}
-              className="px-8 py-3 bg-white border-2 border-slate-200 rounded-xl text-xs font-black text-slate-700 uppercase tracking-widest hover:bg-slate-50 disabled:opacity-30 transition-all shadow-sm active:scale-95"
+              className="px-8 py-3 bg-white border-2 border-slate-200 rounded-xl text-xs font-black text-slate-700 uppercase tracking-widest hover:bg-slate-50 disabled:opacity-30 transition-all shadow-sm"
             >
               Prev
             </button>
             <button
               onClick={() => setCurrentPage(prev => prev + 1)}
               disabled={currentPage === totalPages || totalPages === 0}
-              className="px-8 py-3 bg-indigo-600 rounded-xl text-xs font-black text-white uppercase tracking-widest hover:bg-indigo-700 disabled:opacity-30 transition-all shadow-lg shadow-indigo-100"
+              className="px-8 py-3 bg-indigo-600 rounded-xl text-xs font-black text-white uppercase tracking-widest hover:bg-indigo-700 disabled:opacity-30 transition-all shadow-lg"
             >
               Next
             </button>
           </div>
         </div>
 
-        {/* Preview Modal */}
+        {/* Modal unchanged logic but ensuring it works with previewGift */}
         {previewGift && (
-          <div className="fixed inset-0 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm z-50 p-4">
+           <div className="fixed inset-0 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm z-50 p-4">
             <div className="bg-white rounded-[2.5rem] max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200 animate-in zoom-in-95 duration-300">
               <div className="bg-gradient-to-r from-indigo-600 to-violet-700 p-6 flex justify-between items-center">
                 <h3 className="text-white font-black uppercase tracking-widest text-sm">Declaration History</h3>
