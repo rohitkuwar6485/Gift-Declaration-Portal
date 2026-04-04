@@ -202,7 +202,7 @@ const ViewAllGift = () => {
                         <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest min-w-[80px]">
                           Gift:
                         </p>
-                        <p className="text-sm font-black text-slate-800 uppercase tracking-tight">
+                        <p className="text-sm text-slate-800 uppercase tracking-tight">
                           {previewGift.giftName || "No Gift Name"}
                         </p>
                       </div>
