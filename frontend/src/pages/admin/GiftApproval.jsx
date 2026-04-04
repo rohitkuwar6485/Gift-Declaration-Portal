@@ -2,7 +2,6 @@ import React, { useEffect, useState, useContext } from "react";
 import { AiOutlineEye, AiOutlineArrowLeft, AiOutlineSearch, AiOutlineCheckCircle, AiOutlineCloseCircle } from "react-icons/ai";
 import { AuthContext } from "../../context/AuthContext";
 import { getPendingDeclarations, approveOrRejectDeclaration } from "../../services/giftService";
-import Loader from "../../components/Loader";
 import { toast } from "react-toastify";
 
 const GiftApproval = () => {
@@ -10,7 +9,6 @@ const GiftApproval = () => {
   const user = auth?.user;
 
   const [declarations, setDeclarations] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [previewGift, setPreviewGift] = useState(null);
   const [actions, setActions] = useState({});
 
@@ -26,8 +24,6 @@ const GiftApproval = () => {
         setDeclarations(res.data);
       } catch (err) {
         toast.error("Failed to fetch declarations");
-      } finally {
-        setLoading(false);
       }
     };
     fetchDeclarations();
@@ -57,8 +53,6 @@ const GiftApproval = () => {
       toast.error("Failed to submit decision");
     }
   };
-
-  if (loading) return <Loader />;
 
   const indexOfLastDeclaration = currentPage * declarationsPerPage;
   const indexOfFirstDeclaration = indexOfLastDeclaration - declarationsPerPage;
