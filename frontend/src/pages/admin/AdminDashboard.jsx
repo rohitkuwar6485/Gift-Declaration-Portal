@@ -32,7 +32,7 @@ const AdminDashboard = () => {
       onClick={onClick}
       className="group cursor-pointer bg-white border border-slate-200 rounded-3xl p-8 flex flex-col items-center justify-center hover:shadow-2xl hover:shadow-indigo-100 hover:-translate-y-1 transition-all duration-300 min-h-[190px]"
     >
-      {loading && <Loader />}
+      
       <div className="w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center mb-5 group-hover:bg-indigo-600 transition-colors duration-300 shadow-sm shrink-0">
         <Icon size={28} className="text-indigo-600 group-hover:text-white transition-colors duration-300" />
       </div>
@@ -49,6 +49,7 @@ const AdminDashboard = () => {
   return (
     <div className="min-h-screen w-full bg-slate-100 flex flex-col font-sans overflow-hidden">
 
+      {loading && <Loader />}
       {/* Header */}
       <div className="w-full bg-white border-b border-slate-200 py-6 px-10 shrink-0">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
