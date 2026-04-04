@@ -105,10 +105,10 @@ const ViewAllGift = () => {
                       </td>
                       <td className="py-5 px-6">
                         <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border-2 ${gift.status === "Approved"
-                            ? "bg-emerald-50 text-emerald-600 border-emerald-100"
-                            : gift.status === "Pending"
-                              ? "bg-amber-50 text-amber-600 border-amber-100"
-                              : "bg-rose-50 text-rose-600 border-rose-100"
+                          ? "bg-emerald-50 text-emerald-600 border-emerald-100"
+                          : gift.status === "Pending"
+                            ? "bg-amber-50 text-amber-600 border-amber-100"
+                            : "bg-rose-50 text-rose-600 border-rose-100"
                           }`}>
                           {gift.status}
                         </span>
@@ -183,10 +183,10 @@ const ViewAllGift = () => {
                   <div className="text-right">
                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Gift Status</p>
                     <span className={`text-[11px] font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 inline-block ${previewGift.status === "Approved"
-                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                        : previewGift.status === "Pending"
-                          ? "bg-amber-50 text-amber-700 border-amber-200"
-                          : "bg-rose-50 text-rose-700 border-rose-200"
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      : previewGift.status === "Pending"
+                        ? "bg-amber-50 text-amber-700 border-amber-200"
+                        : "bg-rose-50 text-rose-700 border-rose-200"
                       }`}>
                       {previewGift.status || "Unknown"}
                     </span>
@@ -196,15 +196,36 @@ const ViewAllGift = () => {
                 {/* Gift Details Box - Light Gray Background for Focus */}
                 <div className="bg-slate-50 p-7 rounded-[2rem] border border-slate-100 shadow-inner">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div>
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Gift</p>
-                      <p className="text-lg font-black text-slate-800 uppercase tracking-tight leading-tight">
-                        {previewGift.giftName || "No Gift Name"}
-                      </p>
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Occasion</p>
-                      <p className="text-sm font-bold text-slate-500 uppercase mt-1">
-                        {previewGift.occasion || "No Occasion Specified"}
-                      </p>
+                    <div className="space-y-4">
+                      {/* Gift Name Row */}
+                      <div className="flex items-center gap-3 border-b border-slate-200/50 pb-2">
+                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest min-w-[80px]">
+                          Gift:
+                        </p>
+                        <p className="text-sm font-black text-slate-800 uppercase tracking-tight">
+                          {previewGift.giftName || "No Gift Name"}
+                        </p>
+                      </div>
+
+                      {/* Occasion Row */}
+                      <div className="flex items-center gap-3 border-b border-slate-200/50 pb-2">
+                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest min-w-[80px]">
+                          Occasion:
+                        </p>
+                        <p className="text-sm font-bold text-slate-500 uppercase">
+                          {previewGift.occasion || "No Occasion Specified"}
+                        </p>
+                      </div>
+
+                      {/* Date Row (Preview me bhi date dikhani ho toh) */}
+                      <div className="flex items-center gap-3">
+                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest min-w-[80px]">
+                          Date:
+                        </p>
+                        <p className="text-sm font-bold text-slate-500 uppercase">
+                          {previewGift.createdAt ? new Date(previewGift.createdAt).toLocaleDateString('en-GB') : "N/A"}
+                        </p>
+                      </div>
                     </div>
                     <div className="md:text-right">
                       <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Gift Value</p>
