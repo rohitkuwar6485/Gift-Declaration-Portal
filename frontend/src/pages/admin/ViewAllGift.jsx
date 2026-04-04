@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { AiOutlineEye, AiOutlineArrowLeft, AiOutlineSearch, AiOutlineCloseCircle } from "react-icons/ai";
 import { getAllGifts } from "../../services/giftService";
-import Loader from "../../components/Loader";
 
 const ViewAllGift = () => {
   const [gifts, setGifts] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [previewGift, setPreviewGift] = useState(null);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -17,8 +15,6 @@ const ViewAllGift = () => {
       setGifts(res || []);
     } catch (err) {
       console.error("Failed to load gifts:", err);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -33,7 +29,6 @@ const ViewAllGift = () => {
   const currentGifts = nonPendingGifts.slice(indexOfFirstGift, indexOfLastGift);
   const totalPages = Math.ceil(nonPendingGifts.length / giftsPerPage);
 
-  if (loading) return <Loader />;
 
   return (
     <div className="min-h-screen bg-slate-100 py-12 px-4 sm:px-8 font-sans">
