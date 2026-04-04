@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
+import Loader from "../../components/Loader";
 import {
   AiOutlineUserAdd,
   AiOutlineTeam,
@@ -15,12 +16,23 @@ const AdminDashboard = () => {
   const { auth } = useContext(AuthContext);
   const role = auth?.user?.role;
 
+  const [loading, setLoading] = useState(false);
+  
+    const handleCardClick = (path) => {
+      setLoading(true); // Loader show karega
+      
+      setTimeout(() => {
+        navigate(path);
+      }, 500);
+    };
+
   // Professional Card - No italics, clear typography
   const AdminCard = ({ title, description, icon: Icon, onClick }) => (
     <div
       onClick={onClick}
       className="group cursor-pointer bg-white border border-slate-200 rounded-3xl p-8 flex flex-col items-center justify-center hover:shadow-2xl hover:shadow-indigo-100 hover:-translate-y-1 transition-all duration-300 min-h-[190px]"
     >
+      {loading && <Loader />}
       <div className="w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center mb-5 group-hover:bg-indigo-600 transition-colors duration-300 shadow-sm shrink-0">
         <Icon size={28} className="text-indigo-600 group-hover:text-white transition-colors duration-300" />
       </div>
@@ -64,7 +76,7 @@ const AdminDashboard = () => {
               title="Create User"
               description="Add new users and assign roles."
               icon={AiOutlineUserAdd}
-              onClick={() => navigate("/admin/create-user")}
+              onClick={() => handleCardClick("/admin/create-user")}
             />
           )}
 
@@ -73,7 +85,7 @@ const AdminDashboard = () => {
               title="All User"
               description="View and manage system users."
               icon={AiOutlineTeam}
-              onClick={() => navigate("/admin/users")}
+              onClick={() => handleCardClick("/admin/users")}
             />
           )}
 
@@ -82,7 +94,7 @@ const AdminDashboard = () => {
               title="Create Department"
               description="Add departments and designations."
               icon={AiOutlineApartment}
-              onClick={() => navigate("/admin/create-department")}
+              onClick={() => handleCardClick("/admin/create-department")}
             />
           )}
 
@@ -91,7 +103,7 @@ const AdminDashboard = () => {
               title="View Department"
               description="See all departments and roles."
               icon={AiOutlineFolderOpen}
-              onClick={() => navigate("/admin/departments")}
+              onClick={() => handleCardClick("/admin/departments")}
             />
           )}
 
@@ -100,7 +112,7 @@ const AdminDashboard = () => {
               title="Gift Approvals"
               description="Approve or reject gift declarations."
               icon={AiOutlineCheckCircle}
-              onClick={() => navigate("/admin/gift-approvals")}
+              onClick={() => handleCardClick("/admin/gift-approvals")}
             />
           )}
 
@@ -109,7 +121,7 @@ const AdminDashboard = () => {
               title="View All Gift Declarations"
               description="View all employee gift declarations pending approval."
               icon={AiOutlineFileSearch}
-              onClick={() => navigate("/admin/view-all-gifts")}
+              onClick={() => handleCardClick("/admin/view-all-gifts")}
             />
           )}
 
