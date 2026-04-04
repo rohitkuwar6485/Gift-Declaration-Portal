@@ -13,12 +13,18 @@ export const loginUser = async (credentials) => {
 // Get current logged-in user
 export const getCurrentUser = async () => {
   try {
-    const res = await api.get("/users/me", { withCredentials: true }); //  send cookie
+    const res = await api.get("/users/me", { withCredentials: true });
     console.log("Current user data from backend:", res.data);
     return res.data;
   } catch (error) {
+    if (error.response?.status === 401) {
+      // User not logged in → normal case
+      console.log("User not logged in");
+      return null;
+    }
+
     console.error("Failed to fetch current user:", error);
-    throw error;
+    throw error; // only real errors throw karo
   }
 };
 
