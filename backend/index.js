@@ -29,6 +29,9 @@ app.use(cookieParser());     // parse cookies
 
 
 //All API
+app.get("/", (req, res) => {
+  res.send("Gift Declaration API is running 🚀");
+});
 app.use("/api/departments", departmentRoutes);
 app.use("/api/designations", designationRoutes);
 app.use("/api/users", userRoutes);
