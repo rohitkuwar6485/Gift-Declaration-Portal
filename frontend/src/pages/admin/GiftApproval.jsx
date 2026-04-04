@@ -18,7 +18,6 @@ const GiftApproval = () => {
   useEffect(() => {
     if (!user?.role) return;
     const fetchDeclarations = async () => {
-      setLoading(true);
       try {
         const res = await getPendingDeclarations(user.role);
         setDeclarations(res.data);
