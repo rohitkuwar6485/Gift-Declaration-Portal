@@ -11,6 +11,8 @@ import giftDeclarationRoutes  from "./routes/giftDeclarationRoutes.js";
 dotenv.config();
 
 const app = express();
+//IMPORTANT (for Render cookies)
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 8080;
 
 // Connect to MongoDB
