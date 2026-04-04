@@ -1,10 +1,22 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Loader from "../../components/Loader";
 
 const EmployeeHome = () => {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+
+  const handleCardClick = (path) => {
+    setLoading(true); // Loader show karega
+    
+    setTimeout(() => {
+      navigate(path);
+    }, 500);
+  };
 
   return (
     <div className="min-h-screen bg-slate-50 p-6 md:p-12">
+      {loading && <Loader />}
       <div className="max-w-5xl mx-auto">
         {/* Header Section */}
         <div className="mb-12">
@@ -21,7 +33,7 @@ const EmployeeHome = () => {
           
           {/* Card 1: Gift Declaration */}
           <div
-            onClick={() => navigate("/declaration")}
+            onClick={() => handleCardClick("/declaration")}
             className="group cursor-pointer bg-white border border-slate-200 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 transition-all duration-300"
           >
             <div className="w-14 h-14 bg-indigo-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-indigo-600 transition-colors duration-300">
@@ -43,7 +55,7 @@ const EmployeeHome = () => {
 
           {/* Card 2: My Dashboard */}
           <div
-            onClick={() => navigate("/dashboard")}
+            onClick={() => handleCardClick("/dashboard")}
             className="group cursor-pointer bg-white border border-slate-200 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 transition-all duration-300"
           >
             <div className="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-emerald-600 transition-colors duration-300">
