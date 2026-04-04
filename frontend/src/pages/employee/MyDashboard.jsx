@@ -4,6 +4,7 @@ import { AuthContext } from "../../context/AuthContext";
 import { getMyGiftDeclarations } from "../../services/authService";
 import { toast } from "react-toastify";
 import { AiOutlineEye, AiOutlineArrowLeft } from "react-icons/ai";
+import Loader from "../../components/Loader";
 
 
 const MyDashboard = () => {
