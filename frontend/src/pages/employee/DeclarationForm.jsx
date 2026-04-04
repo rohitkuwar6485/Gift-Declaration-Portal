@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 import { toast } from "react-toastify";
 import { submitGiftDeclaration } from "../../services/authService";
+import Loader from "../../components/Loader";
 
 const DeclarationForm = () => {
   const { auth } = useContext(AuthContext);
@@ -16,6 +17,8 @@ const DeclarationForm = () => {
     employmentNature: "", location: "", giftName: "",
     giftValue: "", occasion: "", description: "", date: today // Default to today
   });
+
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (auth.user) {
@@ -39,17 +42,21 @@ const DeclarationForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
       await submitGiftDeclaration(form);
       toast.success("Declaration submitted successfully");
       navigate("/Empdashboard");
     } catch (error) {
       toast.error(error.response?.data?.message || "Submission failed");
+    } finally {
+      setLoading(false); // 4. Loader band karein (Success ho ya Error)
     }
   };
 
   return (
     <div className="min-h-screen bg-slate-100 py-12 px-4 sm:px-6">
+      {loading && <Loader />}
       <div className="max-w-4xl mx-auto space-y-8">
         
         {/* Header Section */}
@@ -202,6 +209,7 @@ const DeclarationForm = () => {
               </button>
               <button
                 type="submit"
+                disabled={loading}
                 className="flex-1 sm:flex-none bg-indigo-600 text-white px-12 py-4 rounded-2xl font-black tracking-widest hover:bg-indigo-700 transition-all shadow-lg active:scale-95"
               >
                 SUBMIT NOW
