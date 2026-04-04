@@ -25,7 +25,7 @@ const ViewAllGift = () => {
   }, []);
 
   // UPDATE: Filter hata diya hai taaki Pending gifts bhi dikhen
-  const allGifts = gifts; 
+  const allGifts = gifts;
 
   const indexOfLastGift = currentPage * giftsPerPage;
   const indexOfFirstGift = indexOfLastGift - giftsPerPage;
@@ -35,7 +35,7 @@ const ViewAllGift = () => {
   return (
     <div className="min-h-screen bg-slate-100 py-12 px-4 sm:px-8 font-sans">
       <div className="max-w-7xl mx-auto space-y-8">
-        
+
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -98,13 +98,12 @@ const ViewAllGift = () => {
                         </span>
                       </td>
                       <td className="py-5 px-6">
-                        <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border-2 ${
-                          gift.status === "Approved" 
-                            ? "bg-emerald-50 text-emerald-600 border-emerald-100" 
+                        <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border-2 ${gift.status === "Approved"
+                            ? "bg-emerald-50 text-emerald-600 border-emerald-100"
                             : gift.status === "Pending"
-                            ? "bg-amber-50 text-amber-600 border-amber-100"
-                            : "bg-rose-50 text-rose-600 border-rose-100"
-                        }`}>
+                              ? "bg-amber-50 text-amber-600 border-amber-100"
+                              : "bg-rose-50 text-rose-600 border-rose-100"
+                          }`}>
                           {gift.status}
                         </span>
                       </td>
@@ -147,61 +146,82 @@ const ViewAllGift = () => {
           </div>
         </div>
 
-        {/* Modal unchanged logic but ensuring it works with previewGift */}
+        {/* Preview Modal */}
         {previewGift && (
-           <div className="fixed inset-0 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm z-50 p-4">
+          <div className="fixed inset-0 flex items-center justify-center bg-slate-900/80 backdrop-blur-md z-[9999] p-4">
             <div className="bg-white rounded-[2.5rem] max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200 animate-in zoom-in-95 duration-300">
+
+              {/* Header - Strong Contrast */}
               <div className="bg-gradient-to-r from-indigo-600 to-violet-700 p-6 flex justify-between items-center">
                 <h3 className="text-white font-black uppercase tracking-widest text-sm">Declaration History</h3>
-                <button onClick={() => setPreviewGift(null)} className="text-white/80 hover:text-white transition-all">
-                  <AiOutlineCloseCircle size={24}/>
+                <button
+                  onClick={() => setPreviewGift(null)}
+                  className="text-white/80 hover:text-white hover:rotate-90 transition-all duration-300"
+                >
+                  <AiOutlineCloseCircle size={28} />
                 </button>
               </div>
-              
-              <div className="p-8 space-y-6">
-                <div className="grid grid-cols-2 gap-6">
+
+              <div className="p-8 space-y-8">
+                {/* Top Info: Employee & Status */}
+                <div className="flex justify-between items-start border-b border-slate-100 pb-6">
                   <div>
                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Employee Details</p>
-                    <p className="text-sm font-black text-slate-800 uppercase">{previewGift.employee?.name || "N/A"}</p>
-                    <p className="text-xs font-bold text-slate-500 uppercase tracking-tight">System Record #{previewGift.declarationId}</p>
+                    <h4 className="text-xl font-black text-slate-900 uppercase leading-none">
+                      {previewGift.employee?.name || "Unknown Employee"}
+                    </h4>
+                    <p className="text-xs font-bold text-indigo-500 mt-2 bg-indigo-50 inline-block px-2 py-0.5 rounded">
+                      SYSTEM RECORD #{previewGift.declarationId || "N/A"}
+                    </p>
                   </div>
                   <div className="text-right">
                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Process Status</p>
-                    <span className={`text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border-2 ${
-                      previewGift.status === "Approved" 
-                        ? "bg-emerald-50 text-emerald-600 border-emerald-200" 
+                    <span className={`text-[11px] font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 inline-block ${previewGift.status === "Approved"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                         : previewGift.status === "Pending"
-                        ? "bg-amber-50 text-amber-600 border-amber-200"
-                        : "bg-rose-50 text-rose-600 border-rose-200"
-                    }`}>
-                      {previewGift.status}
+                          ? "bg-amber-50 text-amber-700 border-amber-200"
+                          : "bg-rose-50 text-rose-700 border-rose-200"
+                      }`}>
+                      {previewGift.status || "Unknown"}
                     </span>
                   </div>
                 </div>
 
-                <div className="bg-slate-50 p-6 rounded-[2rem] border border-slate-100">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Gift Details Box - Light Gray Background for Focus */}
+                <div className="bg-slate-50 p-7 rounded-[2rem] border border-slate-100 shadow-inner">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Occasion / Gift</p>
-                      <p className="text-xs font-black text-slate-600 uppercase leading-relaxed">
-                        {previewGift.giftName} <br />
-                        <span className="text-slate-400 font-bold">{previewGift.occasion}</span>
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Occasion / Gift</p>
+                      <p className="text-lg font-black text-slate-800 uppercase tracking-tight leading-tight">
+                        {previewGift.giftName || "No Gift Name"}
+                      </p>
+                      <p className="text-sm font-bold text-slate-500 uppercase mt-1">
+                        {previewGift.occasion || "No Occasion Specified"}
                       </p>
                     </div>
-                    <div>
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Reported Value</p>
-                      <p className="text-lg font-black text-indigo-600 tracking-tight">₹{previewGift.giftValue?.toLocaleString()}</p>
+                    <div className="md:text-right">
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Reported Value</p>
+                      <p className="text-3xl font-black text-indigo-600 tracking-tighter">
+                        ₹{previewGift.giftValue?.toLocaleString() || "0"}
+                      </p>
                     </div>
                   </div>
-                  <div className="mt-4 pt-4 border-t border-slate-200/60">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Employee's Description</p>
-                    <p className="text-xs font-medium text-slate-500 italic">"{previewGift.description || "No description provided."}"</p>
+
+                  {/* Description Section */}
+                  <div className="mt-8 pt-6 border-t border-slate-200/60">
+                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Employee's Description</p>
+                    <div className="bg-white/50 p-4 rounded-xl border border-slate-100">
+                      <p className="text-sm font-medium text-slate-600 italic leading-relaxed">
+                        "{previewGift.description || "No additional description provided by the employee."}"
+                      </p>
+                    </div>
                   </div>
                 </div>
 
+                {/* Footer Button */}
                 <button
                   onClick={() => setPreviewGift(null)}
-                  className="w-full bg-slate-900 text-white py-4 rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-slate-800 transition-all shadow-lg active:scale-95"
+                  className="w-full bg-slate-900 text-white py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-slate-800 transition-all shadow-xl active:scale-[0.98] hover:shadow-slate-200"
                 >
                   Close History View
                 </button>
