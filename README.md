@@ -8,6 +8,12 @@ It ensures compliance with company policies through **role-based access control*
 
 ---
 
+## 🌐 Live Demo
+
+👉 [Visit Demo](https://gift-declaration-frontend.onrender.com/)
+
+---
+
 ## 🚀 Features
 
 ### 👤 Employee
@@ -62,8 +68,8 @@ It ensures compliance with company policies through **role-based access control*
 ```
 Gift-Declaration-Portal
 │
-├── frontend/
 ├── backend/
+├── frontend/
 ├── .gitignore
 └── README.md
 ```
@@ -74,7 +80,7 @@ Gift-Declaration-Portal
 
 ### Backend
 
-```
+```bash
 cd backend
 npm install
 npm start
@@ -82,7 +88,7 @@ npm start
 
 ### Frontend
 
-```
+```bash
 cd frontend
 npm install
 npm run dev
@@ -97,13 +103,13 @@ npm run dev
 ```
 MONGO_URI=your_mongodb_url
 JWT_SECRET=your_secret_key
-PORT=8080
+PORT=your_port
 ```
 
 ### Frontend (.env)
 
 ```
-VITE_API_URL=http://localhost:8080/api
+VITE_API_URL=your_backend_api_url
 ```
 
 ---
